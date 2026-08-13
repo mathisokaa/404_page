@@ -1,0 +1,19 @@
+{
+  "name": "404-page-notify-backend",
+  "version": "1.0.0",
+  "description": "Backend Express minimal pour recevoir les signalements d'indisponibilite depuis la page 404 personnalisee de NPM et notifier par email.",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "express-rate-limit": "^7.4.0",
+    "nodemailer": "^6.9.14"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

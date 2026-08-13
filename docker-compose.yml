@@ -1,0 +1,10 @@
+services:
+  notify-backend:
+    build:
+      context: ./backend
+    container_name: 404-page-notify-backend
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "${PORT:-3000}:3000"

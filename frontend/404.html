@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Service indisponible</title>
+<style>
+  :root {
+    --bg-0: #05070a;
+    --bg-1: #0b0f16;
+    --bg-2: #111826;
+    --border: #1f2937;
+    --text-0: #e8ecf1;
+    --text-1: #a6b0c0;
+    --text-2: #6b7686;
+    --accent: #37e0b0;
+    --accent-dim: #1f5c4d;
+    --danger: #ff6b6b;
+    --danger-dim: #4a2020;
+    --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background: var(--bg-0);
+    color: var(--text-0);
+    font-family: var(--sans);
+  }
+
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background:
+      radial-gradient(circle at 20% 0%, rgba(55, 224, 176, 0.08), transparent 40%),
+      radial-gradient(circle at 80% 100%, rgba(55, 224, 176, 0.05), transparent 45%),
+      var(--bg-0);
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: 620px;
+  }
+
+  .card {
+    background: linear-gradient(180deg, var(--bg-2), var(--bg-1));
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 40px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+  }
+
+  .status-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--danger);
+    box-shadow: 0 0 0 4px var(--danger-dim);
+    flex-shrink: 0;
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  .status-text {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-2);
+  }
+
+  .icon {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 20px;
+    color: var(--accent);
+  }
+
+  h1 {
+    font-size: 22px;
+    font-weight: 600;
+    margin: 0 0 8px;
+    color: var(--text-0);
+  }
+
+  .hostname {
+    font-family: var(--mono);
+    color: var(--accent);
+    word-break: break-all;
+  }
+
+  p.lead {
+    color: var(--text-1);
+    font-size: 14.5px;
+    line-height: 1.6;
+    margin: 0 0 32px;
+  }
+
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 28px 0;
+  }
+
+  form { display: flex; flex-direction: column; gap: 14px; }
+
+  .field { display: flex; flex-direction: column; gap: 6px; }
+
+  label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-2);
+    letter-spacing: 0.02em;
+  }
+
+  label .opt {
+    font-weight: 400;
+    text-transform: none;
+    color: var(--text-2);
+    opacity: 0.7;
+  }
+
+  input, textarea {
+    background: var(--bg-0);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 11px 13px;
+    color: var(--text-0);
+    font-family: var(--sans);
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    resize: vertical;
+  }
+
+  input::placeholder, textarea::placeholder { color: var(--text-2); }
+
+  input:focus, textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(55, 224, 176, 0.12);
+  }
+
+  textarea { min-height: 96px; line-height: 1.5; }
+
+  /* honeypot field, hidden from real users */
+  .hp-field {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  button[type="submit"] {
+    margin-top: 6px;
+    background: var(--accent);
+    color: #04140f;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 14.5px;
+    font-weight: 600;
+    font-family: var(--sans);
+    cursor: pointer;
+    transition: filter 0.15s ease, transform 0.05s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  button[type="submit"]:hover { filter: brightness(1.08); }
+  button[type="submit"]:active { transform: translateY(1px); }
+  button[type="submit"]:disabled {
+    filter: grayscale(0.5) brightness(0.7);
+    cursor: not-allowed;
+  }
+
+  .spinner {
+    width: 14px;
+    height: 14px;
+    border: 2px solid rgba(4, 20, 15, 0.3);
+    border-top-color: #04140f;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    display: none;
+  }
+
+  button[type="submit"].loading .spinner { display: inline-block; }
+  button[type="submit"].loading .btn-label { display: none; }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .notice {
+    display: none;
+    align-items: flex-start;
+    gap: 10px;
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 13.5px;
+    line-height: 1.5;
+    margin-top: 4px;
+  }
+
+  .notice.show { display: flex; }
+
+  .notice.success {
+    background: rgba(55, 224, 176, 0.08);
+    border: 1px solid rgba(55, 224, 176, 0.25);
+    color: #a6f3dc;
+  }
+
+  .notice.error {
+    background: rgba(255, 107, 107, 0.08);
+    border: 1px solid rgba(255, 107, 107, 0.25);
+    color: #ffb3b3;
+  }
+
+  .notice svg { width: 16px; height: 16px; flex-shrink: 0; margin-top: 1px; }
+
+  footer {
+    margin-top: 24px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-2);
+    font-family: var(--mono);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <div class="status-row">
+      <span class="dot"></span>
+      <span class="status-text">Service injoignable</span>
+    </div>
+
+    <svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M12 2L2 7l10 5 10-5-10-5z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M2 17l10 5 10-5" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" opacity="0.5"/>
+      <path d="M2 12l10 5 10-5" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" opacity="0.75"/>
+    </svg>
+
+    <h1>Impossible de joindre <span class="hostname" id="hostname">ce service</span></h1>
+    <p class="lead">
+      Ce nom d'hôte ne correspond à aucun service actif pour le moment. Il est peut-être
+      en maintenance, arrêté, ou mal configuré. Vous pouvez signaler le problème
+      ci-dessous&nbsp;: un message sera envoyé à l'administrateur.
+    </p>
+
+    <div class="divider"></div>
+
+    <form id="report-form" novalidate>
+      <div class="field">
+        <label for="name">Nom <span class="opt">(optionnel)</span></label>
+        <input type="text" id="name" name="name" placeholder="Votre nom" autocomplete="name">
+      </div>
+
+      <div class="field">
+        <label for="email">Email de contact <span class="opt">(optionnel)</span></label>
+        <input type="email" id="email" name="email" placeholder="vous@exemple.com" autocomplete="email">
+      </div>
+
+      <div class="field">
+        <label for="message">Message <span class="opt">(obligatoire)</span></label>
+        <textarea id="message" name="message" placeholder="Décrivez le problème rencontré..." required></textarea>
+      </div>
+
+      <!-- honeypot: laissé vide par les humains, souvent rempli par les bots -->
+      <div class="hp-field" aria-hidden="true">
+        <label for="website">Website</label>
+        <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+      </div>
+
+      <button type="submit" id="submit-btn">
+        <span class="spinner"></span>
+        <span class="btn-label">Signaler l'indisponibilité</span>
+      </button>
+
+      <div class="notice success" id="notice-success" role="status">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Merci, votre signalement a bien été envoyé. L'administrateur a été notifié.</span>
+      </div>
+
+      <div class="notice error" id="notice-error" role="alert">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 9v4M12 17h.01M10.29 3.86l-8.18 14.18A2 2 0 0 0 3.82 21h16.36a2 2 0 0 0 1.71-2.96L13.71 3.86a2 2 0 0 0-3.42 0z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span id="notice-error-text">Une erreur est survenue lors de l'envoi. Merci de réessayer plus tard.</span>
+      </div>
+    </form>
+
+    <footer id="footer-note">homelab status</footer>
+  </div>
+</div>
+
+<script>
+  // Adaptez cette URL vers votre backend avant de coller la page dans NPM.
+  const API_URL = "https://status.mondomaine.fr/api/notify";
+
+  const hostnameEl = document.getElementById("hostname");
+  const footerNote = document.getElementById("footer-note");
+  const currentHostname = window.location.hostname || "ce service";
+  hostnameEl.textContent = currentHostname;
+  footerNote.textContent = currentHostname + " · " + new Date().getFullYear();
+
+  const form = document.getElementById("report-form");
+  const submitBtn = document.getElementById("submit-btn");
+  const successNotice = document.getElementById("notice-success");
+  const errorNotice = document.getElementById("notice-error");
+  const errorText = document.getElementById("notice-error-text");
+
+  function setLoading(isLoading) {
+    submitBtn.disabled = isLoading;
+    submitBtn.classList.toggle("loading", isLoading);
+  }
+
+  function hideNotices() {
+    successNotice.classList.remove("show");
+    errorNotice.classList.remove("show");
+  }
+
+  form.addEventListener("submit", async function (e) {
+    e.preventDefault();
+    hideNotices();
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const message = document.getElementById("message").value.trim();
+    const website = document.getElementById("website").value; // honeypot
+
+    if (!message) {
+      errorText.textContent = "Merci de décrire le problème avant d'envoyer le formulaire.";
+      errorNotice.classList.add("show");
+      return;
+    }
+
+    setLoading(true);
+
+    try {
+      const res = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          hostname: currentHostname,
+          name: name,
+          email: email,
+          message: message,
+          website: website
+        })
+      });
+
+      if (!res.ok) {
+        let msg = "Une erreur est survenue lors de l'envoi. Merci de réessayer plus tard.";
+        if (res.status === 429) {
+          msg = "Trop de signalements ont été envoyés récemment. Merci de réessayer dans quelques minutes.";
+        }
+        throw new Error(msg);
+      }
+
+      form.reset();
+      successNotice.classList.add("show");
+    } catch (err) {
+      errorText.textContent = (err && err.message) ? err.message : "Une erreur est survenue lors de l'envoi. Merci de réessayer plus tard.";
+      errorNotice.classList.add("show");
+    } finally {
+      setLoading(false);
+    }
+  });
+</script>
+</body>
+</html>
