@@ -3,7 +3,7 @@ const cors = require("cors");
 const rateLimit = require("express-rate-limit");
 const nodemailer = require("nodemailer");
 
-const PORT = parseInt(process.env.PORT || "3000", 10);
+const PORT = parseInt(process.env.PORT || "5050", 10);
 const CORS_ORIGIN = process.env.CORS_ORIGIN || "*";
 const RATE_LIMIT_WINDOW_MS = parseInt(process.env.RATE_LIMIT_WINDOW_MS || "600000", 10); // 10 min
 const RATE_LIMIT_MAX = parseInt(process.env.RATE_LIMIT_MAX || "5", 10);

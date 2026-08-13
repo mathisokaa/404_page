@@ -34,7 +34,7 @@ cp .env.example .env
 
 | Variable | Description |
 |---|---|
-| `PORT` | Port exposé côté hôte (défaut `3000`) |
+| `PORT` | Port exposé côté hôte (défaut `5050`) |
 | `CORS_ORIGIN` | Domaine(s) autorisés à appeler l'API (`*` ou liste séparée par des virgules) |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` | Identifiants du serveur SMTP utilisé pour l'envoi |
 | `MAIL_FROM` | Adresse d'expédition des notifications |
@@ -47,16 +47,16 @@ cp .env.example .env
 docker compose up -d --build
 ```
 
-Le backend écoute sur `http://<ip-du-conteneur>:3000` (ou le `PORT` choisi).
+Le backend écoute sur `http://<ip-du-conteneur>:5050` (ou le `PORT` choisi).
 Vérifiez qu'il tourne :
 
 ```bash
-curl http://localhost:3000/api/health
+curl http://localhost:5050/api/health
 # {"status":"ok"}
 ```
 
 Pour changer le port exposé côté hôte, modifiez `PORT` dans `.env` (le port
-interne du conteneur reste `3000`).
+interne du conteneur reste `5050`).
 
 ## 2. Exposer le backend via NPM
 
@@ -69,7 +69,7 @@ dédié :
 3. **Forward Hostname / IP** : l'IP/hostname du conteneur backend (ex :
    `192.168.x.x` ou le nom du service Docker si NPM et le backend partagent un
    réseau Docker).
-4. **Forward Port** : le port choisi dans `.env` (défaut `3000`).
+4. **Forward Port** : le port choisi dans `.env` (défaut `5050`).
 5. Onglet **SSL** : activez **Request a new SSL Certificate** (Let's Encrypt),
    **Force SSL**, et **HTTP/2 Support** si souhaité.
 6. Sauvegardez.

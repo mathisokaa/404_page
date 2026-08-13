@@ -7,8 +7,8 @@ RUN npm install --omit=dev
 
 COPY server.js ./
 
-ENV PORT=3000
-EXPOSE 3000
+ENV PORT=5050
+EXPOSE 5050
 
 USER node
 
