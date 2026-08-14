@@ -1,7 +1,10 @@
+const path = require("path");
 const express = require("express");
 const cors = require("cors");
 const rateLimit = require("express-rate-limit");
 const nodemailer = require("nodemailer");
+
+const FRONTEND_PAGE = path.join(__dirname, "..", "frontend", "404.html");
 
 const PORT = parseInt(process.env.PORT || "5050", 10);
 const CORS_ORIGIN = process.env.CORS_ORIGIN || "*";
@@ -58,6 +61,10 @@ function escapeHtml(str) {
 function truncate(str, max) {
   return String(str).slice(0, max);
 }
+
+app.get("/", (req, res) => {
+  res.sendFile(FRONTEND_PAGE);
+});
 
 app.get("/api/health", (req, res) => {
   res.json({ status: "ok" });

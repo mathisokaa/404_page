@@ -310,8 +310,11 @@
 </div>
 
 <script>
-  // Adaptez cette URL vers votre backend avant de coller la page dans NPM.
-  const API_URL = "https://status.mondomaine.fr/api/notify";
+  // Relatif par defaut : fonctionne tel quel car cette page est servie par
+  // le meme backend que /api/notify. Ne remplacer par une URL absolue que si
+  // cette page est hebergee ailleurs que le backend (ex: collee en Custom
+  // HTML dans NPM plutot que servie via l'option Redirect).
+  const API_URL = "/api/notify";
 
   const hostnameEl = document.getElementById("hostname");
   const footerNote = document.getElementById("footer-note");
